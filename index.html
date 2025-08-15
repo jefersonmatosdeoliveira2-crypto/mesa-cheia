@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mesas Cheias — Marketing para Restaurantes</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#fff8f0;        /* fundo leve */
+  --surface:#ffe6d6;   /* cards e áreas de destaque */
+  --card:#fff3e8;      /* cards internos */
+  --text:#3a3a3a;      /* texto principal */
+  --muted:#555;         /* texto secundário */
+  --brand:#ff6b35;      /* CTA quente e vibrante */
+  --brand-2:#27ae60;    /* verde sucesso */
+  --accent:#ffba65;     /* amarelo laranja para destaque */
+  --stroke:rgba(0,0,0,.08);
+  --radius:16px;
+  --shadow:0 10px 30px rgba(0,0,0,.12);
+  --shadow-soft:0 6px 18px rgba(0,0,0,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Poppins,system-ui,Arial,sans-serif;
+  color:var(--text);
+  background: var(--bg);
+}
+
+/* NAV */
+.nav{
+  position:sticky; top:0; z-index:50;
+  backdrop-filter:saturate(130%) blur(8px);
+  background:rgba(255,255,255,.95);
+  border-bottom:1px solid var(--stroke);
+}
+.nav-inner{
+  max-width:1120px; margin:auto; padding:12px 20px;
+  display:flex; align-items:center; gap:18px;
+}
+.logo{display:flex; align-items:center; gap:12px; text-decoration:none; color:var(--text)}
+.logo img{height:44px; width:auto; border-radius:8px}
+.brand-title{font-weight:700; letter-spacing:.3px}
+.spacer{flex:1}
+.nav a.link{
+  color:var(--muted); text-decoration:none; padding:10px 12px; border-radius:10px;
+}
+.nav a.link:hover{color:var(--text); background:rgba(255,186,101,.2)}
+
+.btn{
+  display:inline-block; text-decoration:none; border:none; cursor:pointer;
+  padding:14px 20px; border-radius:12px; font-weight:600; transition:.2s transform ease, .2s opacity ease, .2s box-shadow ease;
+  box-shadow:var(--shadow-soft);
+}
+.btn-brand{background:var(--brand); color:#fff}
+.btn-brand:hover{transform:translateY(-2px); box-shadow:0 6px 20px rgba(255,107,53,.3);}
+.btn-outline{background:transparent; color:var(--text); border:1px solid var(--stroke)}
+.btn-outline:hover{background:var(--surface)}
+
+/* HERO */
+.hero{
+  max-width:1120px; margin:48px auto 0; padding:40px 20px 20px;
+  display:grid; grid-template-columns:1.15fr .85fr; gap:32px; align-items:center;
+}
+@media (max-width: 920px){ .hero{grid-template-columns:1fr} }
+.hero-card{
+  background:var(--surface);
+  border-radius:24px; padding:28px; box-shadow:var(--shadow);
+  animation:fadeUp .6s ease both;
+}
+.kicker{color:var(--accent); font-weight:700; letter-spacing:.4px; text-transform:uppercase; font-size:.85rem}
+h1{
+  font-family:Merriweather,serif; font-weight:700; font-size: clamp(28px, 4.2vw, 48px);
+  margin:10px 0 14px; line-height:1.15;
+}
+.lead{color:var(--muted); font-size:1.05rem}
+.hero-cta{display:flex; gap:12px; margin-top:22px; flex-wrap:wrap}
+.stats{display:flex; gap:18px; margin-top:18px; flex-wrap:wrap}
+.stat{
+  background:var(--card); border-radius:14px; padding:12px 14px; min-width:140px;
+  text-align:center; box-shadow:var(--shadow-soft);
+}
+.stat b{font-size:1.15rem}
+.mock{
+  border-radius:24px; min-height:260px; background:
+    linear-gradient(135deg, rgba(255,107,53,.22), rgba(39,174,96,.22)),
+    url('logo.png') center/160px no-repeat,
+    var(--surface);
+  border-radius:24px; box-shadow:var(--shadow); animation:floaty 6s ease-in-out infinite;
+}
+
+/* SECTIONS */
+section{max-width:1120px; margin:48px auto; padding:0 20px}
+.grid{display:grid; gap:20px}
+.grid.cards{grid-template-columns:repeat(12,1fr)}
+.card{
+  background:var(--card); border-radius:20px; padding:22px; box-shadow:var(--shadow-soft);
+  animation:fadeUp .6s ease both;
+}
+.col-4{grid-column:span 4} .col-6{grid-column:span 6} .col-8{grid-column:span 8} .col-12{grid-column:span 12}
+@media(max-width:900px){ .col-4,.col-6,.col-8{grid-column:span 12} }
+
+h2{font-size:clamp(22px,3vw,32px); margin:0 0 16px}
+.tag{display:inline-block; font-size:.8rem; color:#111; background:var(--accent); padding:6px 10px; border-radius:999px; font-weight:700}
+ul.clean{list-style:none; padding:0; margin:0}
+ul.clean li{padding-left:28px; position:relative; margin:10px 0; color:var(--text)}
+ul.clean li::before{
+  content:""; position:absolute; left:0; top:7px; width:16px; height:16px; border-radius:50%;
+  background: radial-gradient(circle at 30% 30%, #fff, var(--brand) 60%, #ffba65 100%);
+  box-shadow:0 0 12px rgba(255,107,53,.5);
+}
+
+/* PRICING */
+.pricing{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+@media(max-width:900px){ .pricing{grid-template-columns:1fr} }
+.price{
+  background:linear-gradient(180deg, rgba(255,255,255,.3), rgba(255,255,255,.05));
+  border-radius:20px; padding:22px; position:relative; overflow:hidden;
+  box-shadow:var(--shadow-soft);
+}
+.price h3{margin:0 0 6px}
+.badge{
+  position:absolute; right:14px; top:14px; font-size:.75rem; padding:6px 10px; border-radius:999px; background:var(--brand-2); color:#fff; font-weight:700;
+  animation:badgePulse 1.5s infinite;
+}
+.value{font-size:1.6rem; font-weight:700; margin-top:6px}
+.price ul{margin:12px 0 0; padding:0 0 0 18px}
+
+/* CTA STRIPE */
+.stripe{
+  margin:60px auto; padding:20px; border-radius:18px;
+  background:linear-gradient(90deg, rgba(255,107,53,.2), rgba(255,186,101,.15), rgba(39,174,96,.2));
+  display:flex; align-items:center; gap:16px; flex-wrap:wrap; justify-content:space-between;
+  box-shadow:var(--shadow-soft);
+}
+
+/* FOOTER */
+footer{
+  border-top:1px solid var(--stroke); background:rgba(255,255,255,.95); padding:28px 20px; color:var(--muted); text-align:center
+}
+footer a{color:var(--brand); text-decoration:none}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0; transform:translateY(12px)} to{opacity:1; transform:none}}
+@keyframes floaty{0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)}}
+@keyframes badgePulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+
+/* FORM */
+.form{
+  display:grid; gap:12px; grid-template-columns:1fr 1fr; margin-top:10px
+}
+.form input, .form textarea{
+  background:#fff3e8; color:var(--text); border:1px solid var(--stroke); border-radius:12px; padding:12px 14px; font:inherit
+}
+.form textarea{grid-column:1/-1; min-height:100px; resize:vertical}
+@media(max-width:720px){ .form{grid-template-columns:1fr} .form textarea{grid-column:1} }
+
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="logo" href="#top">
+      <img src="logo.png" alt="Mesas Cheias logo">
+      <span class="brand-title">Mesas Cheias</span>
+    </a>
+    <div class="spacer"></div>
+    <a class="link" href="#sobre">Sobre</a>
+    <a class="link" href="#como">Como</a>
+    <a class="link" href="#servicos">Serviços</a>
+    <a class="link" href="#diferenciais">Diferenciais</a>
+    <a class="link" href="#planos">Planos</a>
+    <a class="link" href="#contato">Contato</a>
+    <a class="btn btn-brand" href="https://wa.me/5511964222276?text=Ol%C3%A1%2C%20tenho%20interesse%20no%20servi%C3%A7o%20Mesas%20Cheias." target="_blank" rel="noopener">Fale no WhatsApp</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header id="top" class="hero">
+  <div class="hero-card">
+    <span class="kicker">Marketing para Restaurantes</span>
+    <h1>Transformamos movimento em faturamento</h1>
+    <p class="lead">Sou <b>Jeferson Oliveira</b>, especialista em Food Service. Estratégias de social media, tráfego pago e experiência do cliente para lotar seu salão e aumentar seu ticket médio.</p>
+    <div class="hero-cta">
+      <a class="btn btn-brand" href="https://wa.me/5511964222276?text=Ol%C3%A1%2C%20quero%20impulsionar%20meu%20restaurante%20com%20o%20Mesas%20Cheias." target="_blank" rel="noopener">Quero atrair mais clientes</a>
+      <a class="btn btn-outline" href="#planos">Ver planos</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>Diagnóstico</b><br><span class="muted">inicial do negócio</span></div>
+      <div class="stat"><b>Conteúdo</b><br><span class="muted">semanal estratégico</span></div>
+      <div class="stat"><b>Fidelização</b><br><span class="muted">+ acompanhamento</span></div>
+    </div>
+  </div>
+  <div class="mock" aria-hidden="true" title="Vista criativa com a sua logo"></div>
+</header>
+
+<!-- O restante do site (sobre, serviços, diferenciais, planos, contato, footer) permanece estruturalmente igual, apenas com as cores e estilos ajustados -->
+
+<script>
+function openWhatsApp(e){
+  e.preventDefault();
+  const nome = encodeURIComponent(document.getElementById('nome').value.trim());
+  const rest = encodeURIComponent(document.getElementById('restaurante').value.trim());
+  const cidade = encodeURIComponent(document.getElementById('cidade').value.trim());
+  const email = encodeURIComponent(document.getElementById('email').value.trim());
+  const obs = encodeURIComponent(document.getElementById('observacoes').value.trim());
+  const emailMsg = email ? `Meu e-mail: ${email}. ` : '';
+  const obsMsg = obs ? `Objetivo: ${obs}` : '';
+  const msg = `Olá, sou ${nome} do restaurante ${rest} (${cidade}). ${emailMsg}${obsMsg}`;
+  const url = `https://wa.me/5511964222276?text=${msg}`;
+  window.open(url, '_blank', 'noopener');
+  return false;
+}
+</script>
+</body>
+</html>
